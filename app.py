@@ -3,22 +3,18 @@ import os
 from google import genai
 from google.cloud import texttospeech
 
-# Konfigurasi Halaman Streamlit
+# 1. Konfigurasi Halaman Dasar (Aman & Stabil)
 st.set_page_config(
-    page_title="ProVoice Studio - Gemini TTS",
+    page_title="ProVoice Studio",
     page_icon="🎙️",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
-
-# Kustomisasi Tampilan Modern (Versi Aman & Bersih)
-st.markdown("<style>.main { background-color: #f8f9fa; }</style>", unsafe_allowed_html=True)
 
 # --- SIDEBAR: Pengaturan API & Suara ---
 st.sidebar.header("⚙️ Pengaturan Studio")
 
 gemini_key = st.sidebar.text_input("Gemini API Key", type="password", help="Masukkan API Key Gemini Anda")
-gcp_json_path = st.sidebar.text_input("GCP Service Account JSON Path", placeholder="path/to/your/key.json", help="Path ke file JSON Google Cloud Anda")
+gcp_json_path = st.sidebar.text_input("GCP Service Account JSON Path", placeholder="path/to/your/key.json")
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("🎙️ Karakter Suara (Bahasa Indonesia)")
@@ -44,11 +40,11 @@ col1, col2 = st.columns([1, 1], gap="large")
 with col1:
     st.subheader("📝 Naskah Input")
     user_text = st.text_area(
-        "Masukkan teks atau naskah iklan/narasi Anda di sini:",
+        "Masukkan teks atau naskah narasi Anda di sini:",
         height=250,
         placeholder="Contoh: Selamat datang di presentasi produk terbaru kami..."
     )
-    enhance_script = st.checkbox("Sempurnakan naskah dengan Gemini AI (Agar terdengar lebih luwes)")
+    enhance_script = st.checkbox("Sempurnakan naskah dengan Gemini AI (Agar lebih luwes)")
 
 with col2:
     st.subheader("🎧 Studio Output")
@@ -115,4 +111,4 @@ with col2:
                     st.error(f"Terjadi kesalahan: {e}")
 
 st.markdown("---")
-st.caption("ProVoice Studio © 2026 - Powered by Gemini & Google Cloud Tech")
+st.write("ProVoice Studio © 2026")
